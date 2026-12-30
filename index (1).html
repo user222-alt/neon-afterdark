@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NEON AFTERDARK — Browser Racing Prototype</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="loading">NEON AFTERDARK <small>building the city…</small></div>
+<div id="menu" class="panel">
+  <div class="eyebrow">OPEN-WORLD NIGHT DRIVE</div>
+  <h1>NEON<br><span>AFTERDARK</span></h1>
+  <p>Rain-soaked streets. Four machines. One city after midnight.</p>
+  <label>Choose your car</label>
+  <div id="carChoices" class="choices"></div>
+  <label for="weather">Weather</label>
+  <select id="weather"><option value="light">Light rain</option><option value="heavy">Heavy rain</option><option value="clear">Clear night</option></select>
+  <button id="start">START DRIVING</button>
+  <small>WASD / arrows · Space handbrake · C camera · T city tour · Esc menu</small>
+</div>
+<div id="hud" hidden>
+  <div class="hud-left"><div id="district">GLASS DISTRICT</div><div id="weatherLabel">LIGHT RAIN</div></div>
+  <div class="speed"><strong id="speed">000</strong><small>KM/H</small></div>
+  <div class="hud-right"><div>DRIFT <strong id="drift">0</strong></div><div>CAMERA <strong id="cameraName">CHASE</strong></div></div>
+  <div id="minimap"><canvas id="map" width="160" height="160"></canvas></div>
+  <div id="hint">C camera · T tour · Esc menu</div>
+</div>
+<div id="pause" class="panel" hidden><h2>PAUSED</h2><p>Take a breath. The city can wait.</p><button id="resume">RESUME</button><button id="back">MAIN MENU</button></div>
+<script type="module" src="game.js"></script>
+</body>
+</html>
