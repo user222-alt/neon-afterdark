@@ -225,8 +225,17 @@ function start(){
 }
 
 $('start').onclick = () => {
-  start();
   $('loading').style.display = 'none';
+  $('loading').hidden = true;
+
+  try {
+    start();
+  } catch (error) {
+    console.error('Game startup failed:', error);
+    $('loading').hidden = false;
+    $('loading').style.display = 'grid';
+    $('loading').textContent = 'GAME ERROR — CHECK CONSOLE';
+  }
 };
 
 $('resume').onclick = () => {
