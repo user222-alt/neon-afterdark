@@ -224,25 +224,43 @@ function start(){
  setWeather($('weather').value);
 }
 
-$('start').onclick=start;
-$('resume').onclick=()=> $('pause').hidden=true;
-$('back').onclick=()=>{
- $('pause').hidden=true;
- $('hud').hidden=true;
- $('menu').hidden=false;
+$('start').onclick = () => {
+  start();
+  $('loading').style.display = 'none';
 };
 
-let keys={};
-addEventListener('keydown',e=>{
- keys[e.code]=true;
- if(e.code==='KeyC')cameraMode=(cameraMode+1)%4;
- if(e.code==='KeyT'){tour=!tour;tourTime=0;}
- if(e.code==='Escape'){
-  if(!$('menu').hidden)return;
-  $('pause').hidden=!$('pause').hidden;
- }
+$('resume').onclick = () => {
+  $('pause').hidden = true;
+};
+
+$('back').onclick = () => {
+  $('pause').hidden = true;
+  $('hud').hidden = true;
+  $('menu').hidden = false;
+};
+
+addEventListener('keydown', e => {
+  keys[e.code] = true;
+
+  if (e.code === 'KeyC') {
+    cameraMode = (cameraMode + 1) % 4;
+  }
+
+  if (e.code === 'KeyT') {
+    tour = !tour;
+    tourTime = 0;
+  }
+
+  if (e.code === 'Escape') {
+    if (!$('menu').hidden) return;
+    $('pause').hidden = !$('pause').hidden;
+  }
 });
-addEventListener('keyup',e=>keys[e.code]=false);
+
+addEventListener('keyup', e => {
+  keys[e.code] = false;
+});
+
 
 // WEATHER
 let rain,weather='light';
