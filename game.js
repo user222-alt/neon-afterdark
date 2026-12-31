@@ -412,7 +412,7 @@ function animate(now){
  requestAnimationFrame(animate);
  const dt=Math.min((now-last)/1000,.04);
  last=now;
- if(!$('menu').hidden&&$('pause').hidden)update(dt);
+if(!$('hud').hidden && $('pause').hidden) update(dt);
  renderer.render(scene,camera);
 }
 requestAnimationFrame(animate);
